@@ -1,0 +1,60 @@
+{
+    "name": "datta-able-free-react-admin-templete",
+    "version": "4.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "vite",
+        "build": "vite build",
+        "lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\"",
+        "lint:fix": "eslint --fix \"src/**/*.{js,jsx,ts,tsx}\"",
+        "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@fontsource/open-sans": "^5.3.0",
+        "@react-google-maps/api": "^2.20.8",
+        "@reduxjs/toolkit": "^2.12.0",
+        "apexcharts": "^5.16.0",
+        "bootstrap": "^5.3.8",
+        "chance": "^1.1.13",
+        "formik": "^2.4.9",
+        "jsvectormap": "^1.7.0",
+        "react": "^19.3.0",
+        "react-apexcharts": "^2.1.1",
+        "react-bootstrap": "^2.10.10",
+        "react-datepicker": "^9.1.0",
+        "react-device-detect": "^2.2.3",
+        "react-dom": "^19.3.0",
+        "react-hook-form": "^7.88.0",
+        "react-redux": "^9.3.0",
+        "react-router": "^8.4.0",
+        "react-select": "^5.10.2",
+        "redux": "^5.0.1",
+        "redux-thunk": "^3.1.0",
+        "simplebar-react": "^3.3.2",
+        "sweetalert2": "^11.26.25",
+        "swr": "^2.5.1",
+        "vite": "^8.3.0",
+        "vite-jsconfig-paths": "^2.0.1",
+        "yup": "^1.7.1"
+    },
+    "devDependencies": {
+        "@eslint/compat": "^1.4.1",
+        "@eslint/eslintrc": "^3.3.7",
+        "@eslint/js": "^9.39.5",
+        "@vitejs/plugin-react": "^5.2.0",
+        "eslint": "^9.39.5",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
+        "eslint-plugin-prettier": "^5.5.6",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "prettier": "^3.9.9",
+        "sass": "^1.105.0"
+    },
+    "packageManager": "yarn@4.12.0",
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "types": ["vite/client"],
+        "target": "ESNext",
+        "lib": ["ES2020", "DOM", "DOM.Iterable"],
+        "jsx": "react-jsx",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "allowJs": true,
+        "checkJs": true,
+        "allowSyntheticDefaultImports": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "paths": {
+            "*": ["./src/*"]
+        },
+        "strict": true,
+        "noImplicitAny": false
+    },
+    "include": ["src"],
+    "exclude": ["node_modules", "vite.config.mjs"]
+}

@@ -1,0 +1,40 @@
+.tile {
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    height: 100%;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.tile:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--cui-secondary-color);
+}
+
+.value {
+    font-size: 1.45rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--accent);
+    flex: 0 0 auto;
+}

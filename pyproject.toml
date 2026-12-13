@@ -1,0 +1,109 @@
+[project]
+name = "money"
+version = "2.0.6"
+description = "Money - cash expense accounting program"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "Django>=5.0,<6.0",
+    "django-cors-headers==4.9.0",
+    "granian==2.8.10",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "orjson==3.13.0",
+    "reqmachine==0.2.0",
+    "psycopg[binary]==3.3.10",
+    "celery==5.7.0",
+    "redis==8.2.0",
+    "flower==2.2.0",
+    "PyJWT==2.15.1",
+    "cffi==2.1.1",
+    "cryptography==51.0.1",
+    "packaging==26.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-django>=4.11",
+    "pytest-cov>=7.0",
+    "ruff>=0.15",
+    "ty>=0.0.109",
+]
+
+# ─── uv ──────────────────────────────────────────────────────────────
+[tool.uv]
+# Копировать Python в .venv вместо симлинка.
+# Защищает виртуальное окружение от «поломки», когда uv-managed
+# интерпретатор (например, 3.14) удаляется/переустанавливается;
+# заодно живёт на hgfs-шаре, где симлинки не работают.
+link-mode = "copy"
+
+# Тесты живут в back/tests (импортируются как tests.*); настройки — tests.settings
+[tool.pytest.ini_options]
+pythonpath = ["back/money_app/src", "back"]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+
+[tool.ruff]
+line-length = 150
+src = ["back/money_app/src"]
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "back/data",
+    "back/help",
+    "front_v6",
+    "front_v7",
+    "**/migrations",
+]
+
+[tool.ruff.lint]
+# Классический дефолт ruff (E4/E7/E9/F): реальные ошибки и неиспользуемые импорты.
+# Расширенные наборы (I, C4, B и т.д.) не включаем, чтобы не переписывать весь код разом.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E302", "E731", "C901"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "api",
+    "authentication",
+    "libs",
+    "machine",
+    "money",
+    "service",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Модуль-хаб: импорты здесь — осознанные реэкспорты для остальных частей проекта
+"back/money_app/src/service/config/index.py" = ["F401"]
+
+[tool.ty.environment]
+python-version = "3.14"
+extra-paths = ["back/money_app/src"]
+
+[tool.ty.src]
+include = ["back/money_app/src"]
+exclude = ["**/migrations/**", "back/money_app/src/templates/**"]
+
+# Калибровка под нетипизированный Django-код (без django-stubs):
+# ORM (.objects), pydantic-декораторы и generic-обёртки дают шум по этим правилам.
+# Порог поднимается постепенно, когда появятся заглушки типов для django/celery.
+[tool.ty.rules]
+missing-attribute = "ignore"
+missing-argument = "ignore"
+unknown-argument = "ignore"
+invalid-argument-type = "ignore"
+invalid-explicit-return = "ignore"
+invalid-assignment = "ignore"
+unsupported-operator = "ignore"
+missing-union-attribute = "ignore"
+not-callable = "ignore"
+no-matching-overload = "ignore"
+incompatible-attribute-override = "ignore"
+lost-keyword-for-regular-parameter = "ignore"
+unused-type-ignore-comment = "ignore"
+truthiness-test-of-iterable = "ignore"

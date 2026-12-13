@@ -1,0 +1,116 @@
+/* ── Контейнер карточки: воздух, скругление, мягкая тень ── */
+.wrapper {
+    padding: 1rem 1.25rem;
+    background: var(--cui-body-bg, #fff);
+    border: 1px solid var(--cui-border-color, rgba(0, 0, 0, 0.075));
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+/* ── Поиск: поле в стиле CoreUI ─────────────────────────── */
+.search {
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--cui-body-color, #212631);
+    background: var(--cui-body-bg, #fff);
+    border: 1px solid var(--cui-border-color, #dee2e6);
+    border-radius: 0.375rem;
+    outline: none;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.search:focus {
+    border-color: #9581f3; /* светлая ступень primary CoreUI */
+    box-shadow: 0 0 0 0.2rem rgba(50, 31, 219, 0.15);
+}
+
+/* ── Таблица: separate — чтобы липкая шапка не теряла рамку ──
+   fixed — width колонок становится жёстким (size из columnDef) */
+.table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+/* Шапка: липкая, светло-серая — спокойная и читаемая.
+   Без uppercase/letter-spacing: заголовки в обычном регистре. */
+.th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.625rem 0.75rem;
+    text-align: center;
+    background: var(--cui-tertiary-bg, #f6f7f8);
+    color: var(--cui-emphasis-color, #212631);
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    user-select: none;
+    border-bottom: 2px solid var(--cui-border-color, #dee2e6);
+    border-right: 1px solid var(--cui-border-color, #dee2e6); /* сеточка */
+}
+
+/* скругление шапки по верхним углам карточки */
+.th:first-child {
+    border-top-left-radius: 0.375rem;
+}
+
+.th:last-child {
+    border-top-right-radius: 0.375rem;
+    border-right: 0;
+}
+
+/* Ячейки: полная сетка — и строки, и столбцы */
+.td {
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid var(--cui-border-color, #e9ecef);
+    border-right: 1px solid var(--cui-border-color, #e9ecef); /* сеточка */
+    overflow-wrap: break-word; /* Перенос длинных слов */
+    white-space: normal; /* Разрешаем перенос текста */
+    max-width: 1200px; /* Опционально: максимальная ширина ячейки */
+}
+
+.td:last-child {
+    border-right: 0;
+}
+
+/* Зебра + мягкий ховер строки */
+.table tbody tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.table tbody tr {
+    transition: background 0.15s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background: rgba(50, 31, 219, 0.09);
+}
+
+.table tbody tr:last-child .td {
+    border-bottom: 0;
+}
+
+.rightAlign {
+    text-align: right;
+}
+
+/* ── Пагинация ──────────────────────────────────────────── */
+.divSpaceDetween {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    color: var(--cui-secondary-color, #6c757d);
+}
+
+.flexPaginations {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
